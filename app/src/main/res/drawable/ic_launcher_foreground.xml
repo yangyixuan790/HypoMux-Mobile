@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Three aggregate bars, centered in the 108x108 adaptive safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,52h10v16h-10z" />
+    <path
+        android:fillColor="#8DCDFF"
+        android:pathData="M49,40h10v28h-10z" />
+    <path
+        android:fillColor="#54D5D4"
+        android:pathData="M68,46h10v22h-10z" />
+</vector>

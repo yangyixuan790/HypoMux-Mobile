@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Local proxy server -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Bind sockets to specific networks -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Read Wi-Fi state for adapter metadata -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Keep aggregation engine running while screen is off -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Foreground service for the aggregation engine -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Post notifications on Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <queries>
+        <!-- Allow the local proxy to resolve and reach arbitrary upstream hosts -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".HypoMuxApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HypoMux"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Foreground service that runs the local proxy aggregation engine.
+             Mirrors HypoMux desktop's engine process; "specialUse" because the
+             traffic aggregation use case is not covered by the typed FGS buckets. -->
+        <service
+            android:name=".core.engine.EngineService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Multi-network traffic aggregation proxy" />
+        </service>
+
+        <!-- VpnService that captures device-wide traffic and routes it through
+             the aggregation core. Analog of HypoMux desktop's TUN/Wintun mode. -->
+        <service
+            android:name=".core.vpn.HypoMuxVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
