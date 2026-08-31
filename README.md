@@ -102,3 +102,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 ## 开源协议
 
 AGPL-3.0，与上游项目一致。
+
+## 致谢
+
+本项目受桌面端 [HypoMux](https://github.com/Hypostasis-Cat/HypoMux)（作者：[@Hypostasis-Cat](https://github.com/Hypostasis-Cat)，Paton）启发，沿用了其多网卡聚合与双模式（系统代理 / 虚拟网卡）的核心概念与设计思路。感谢原作者将多链路流量聚合这一理念以开源形式（AGPL-3.0）分享给社区，本移动端在此基础上以 Android 原生能力重新实现。
